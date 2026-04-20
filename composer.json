@@ -97,5 +97,9 @@
         "post-update-cmd": [
             "@generate-schema"
         ]
+    },
+    "require-dev": {
+        "magento/ece-tools": "^2002.2",
+        "magento/magento-cloud-docker": "^1.4"
     }
 }

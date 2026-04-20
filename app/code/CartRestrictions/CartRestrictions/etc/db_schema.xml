@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CartRestrictions. All rights reserved.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="cart_restrictions_config" resource="default" engine="innodb" comment="Cart Restrictions Configuration Table">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="config_name" nullable="false" length="255" comment="Configuration Name"/>
+        <column xsi:type="varchar" name="country_code" nullable="false" length="2" comment="Country Code"/>
+        <column xsi:type="int" name="qty_limit_per_sku" padding="10" unsigned="true" nullable="true" comment="Quantity Limit Per SKU"/>
+        <column xsi:type="int" name="qty_limit_per_cart" padding="10" unsigned="true" nullable="true" comment="Quantity Limit Per Cart"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <index referenceId="CART_RESTRICTIONS_CONFIG_COUNTRY_CODE" indexType="btree">
+            <column name="country_code"/>
+        </index>
+    </table>
+</schema>

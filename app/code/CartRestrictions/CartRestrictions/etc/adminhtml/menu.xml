@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CartRestrictions. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CartRestrictions_CartRestrictions::cart_restrictions" 
+             title="Cart Restrictions" 
+             module="CartRestrictions_CartRestrictions" 
+             sortOrder="100" 
+             resource="CartRestrictions_CartRestrictions::cart_restrictions"/>
+        <add id="CartRestrictions_CartRestrictions::config" 
+             title="Manage Restrictions" 
+             module="CartRestrictions_CartRestrictions" 
+             sortOrder="10" 
+             action="cartrestrictions/restriction/index" 
+             resource="CartRestrictions_CartRestrictions::config" 
+             parent="CartRestrictions_CartRestrictions::cart_restrictions"/>
+    </menu>
+</config>
